@@ -5,6 +5,7 @@
 - Never commit or push directly to `main`.
 - Read this contract before making repository changes.
 - Always create a feature branch from the latest `main` for approved work.
+- Prefix every working branch with its assigned website backlog ID, using `WEB-##-short-description` (for example, `WEB-01-financial-claims`). Use the same ID in the pull request title.
 - Submit all changes through a pull request targeting `main`.
 - Jay must review and approve changes before merging.
 - Never merge a pull request without Jay's explicit authorization.
