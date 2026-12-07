@@ -55,6 +55,7 @@ html {
 body {
   margin: 0;
   font-family: var(--sans);
+  font-optical-sizing: none;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
