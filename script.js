@@ -167,6 +167,9 @@ function setupReveals() {
 
   revealGroups.forEach(([selector, baseDelay]) => {
     document.querySelectorAll(selector).forEach((node, index) => {
+      if (node.closest("[data-insight-library]")) {
+        return;
+      }
       node.classList.add("reveal");
       node.dataset.delay = String((index + baseDelay) % 4);
     });
@@ -241,8 +244,8 @@ function setupInsightFilters(url) {
 function initPage(url = new URL(window.location.href)) {
   syncActiveNav();
   syncYear();
-  setupHeader();
   setupInsightFilters(url);
+  setupHeader();
   setupReveals();
   appState.currentPath = normalizePath(url.pathname);
   appState.currentSearch = url.search;
