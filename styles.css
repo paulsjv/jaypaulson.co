@@ -1201,3 +1201,16 @@ main {
   margin-top: auto;
   padding-top: 1rem;
 }
+
+.insight-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.insight-type-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 1.15rem;
+  color: var(--accent);
+}
