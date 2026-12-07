@@ -3,7 +3,8 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const appState = {
   headerAbortController: null,
   revealObserver: null,
-  currentPath: ""
+  currentPath: "",
+  currentSearch: ""
 };
 
 const revealGroups = [
@@ -166,6 +167,9 @@ function setupReveals() {
 
   revealGroups.forEach(([selector, baseDelay]) => {
     document.querySelectorAll(selector).forEach((node, index) => {
+      if (node.closest("[data-insight-library]")) {
+        return;
+      }
       node.classList.add("reveal");
       node.dataset.delay = String((index + baseDelay) % 4);
     });
@@ -187,12 +191,64 @@ function setupReveals() {
   document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
 }
 
-function initPage() {
+function setupInsightFilters(url) {
+  const library = document.querySelector("[data-insight-library]");
+  if (!library) {
+    return;
+  }
+
+  const controls = library.querySelector("[data-insight-controls]");
+  const count = library.querySelector("[data-insight-count]");
+  const buttons = Array.from(library.querySelectorAll("[data-insight-filter]"));
+  const cards = Array.from(library.querySelectorAll("[data-insight-type]"));
+  if (!controls || !count || !buttons.length || !cards.length) {
+    return;
+  }
+
+  const validTypes = new Set(buttons.map((button) => button.dataset.insightFilter));
+
+  const applyFilter = (requested) => {
+    const type = validTypes.has(requested) ? requested : "all";
+    let visible = 0;
+    cards.forEach((card) => {
+      card.hidden = type !== "all" && card.dataset.insightType !== type;
+      if (!card.hidden) {
+        visible += 1;
+      }
+    });
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.insightFilter === type));
+    });
+    count.textContent = visible === 1 ? "1 result" : `${visible} results`;
+  };
+
+  applyFilter(url.searchParams.get("type"));
+  controls.hidden = false;
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.insightFilter;
+      const nextUrl = new URL(window.location.href);
+      if (type === "all") {
+        nextUrl.searchParams.delete("type");
+      } else {
+        nextUrl.searchParams.set("type", type);
+      }
+      window.history.replaceState(window.history.state, "", toHistoryUrl(nextUrl));
+      appState.currentSearch = nextUrl.search;
+      applyFilter(type);
+    });
+  });
+}
+
+function initPage(url = new URL(window.location.href)) {
   syncActiveNav();
   syncYear();
+  setupInsightFilters(url);
   setupHeader();
   setupReveals();
-  appState.currentPath = normalizePath(window.location.pathname);
+  appState.currentPath = normalizePath(url.pathname);
+  appState.currentSearch = url.search;
 }
 
 function updateManagedMeta(nextDocument) {
@@ -215,7 +271,7 @@ function updateManagedMeta(nextDocument) {
   });
 }
 
-function applyDocument(nextDocument) {
+function applyDocument(nextDocument, url) {
   const nextShell = nextDocument.querySelector(".site-shell");
   const currentShell = document.querySelector(".site-shell");
 
@@ -226,7 +282,7 @@ function applyDocument(nextDocument) {
   currentShell.innerHTML = nextShell.innerHTML;
   document.body.dataset.page = nextDocument.body.dataset.page || "";
   updateManagedMeta(nextDocument);
-  initPage();
+  initPage(url);
 }
 
 function scrollToTarget(hash) {
@@ -274,11 +330,11 @@ async function navigateTo(url, options = {}) {
   } = options;
 
   const targetUrl = typeof url === "string" ? new URL(url, window.location.href) : url;
-  const currentPath = normalizePath(window.location.pathname);
+  const currentPath = appState.currentPath;
   const targetPath = normalizePath(targetUrl.pathname);
   const historyUrl = toHistoryUrl(targetUrl);
-  const hashOnlyChange = currentPath === targetPath && window.location.search === targetUrl.search && targetUrl.hash;
-  const sameDocument = currentPath === targetPath && window.location.search === targetUrl.search && !targetUrl.hash;
+  const hashOnlyChange = currentPath === targetPath && appState.currentSearch === targetUrl.search && targetUrl.hash;
+  const sameDocument = currentPath === targetPath && appState.currentSearch === targetUrl.search && !targetUrl.hash;
 
   if (hashOnlyChange) {
     if (updateHistory) {
@@ -299,7 +355,7 @@ async function navigateTo(url, options = {}) {
     const nextDocument = await fetchPage(targetUrl);
 
     await runSwap(() => {
-      applyDocument(nextDocument);
+      applyDocument(nextDocument, targetUrl);
     });
 
     if (updateHistory) {
