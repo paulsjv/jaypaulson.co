@@ -392,19 +392,38 @@ main {
   fill: currentColor;
 }
 
+.metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .metric-icon {
   width: 34px;
   height: 34px;
-  margin-bottom: 0.85rem;
+  flex: 0 0 34px;
   border-radius: 10px;
   background: rgba(10, 102, 194, 0.08);
   border: 1px solid rgba(10, 102, 194, 0.12);
+}
+
+.metric-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
 }
 
 .metric strong {
   display: block;
   font-size: 1.7rem;
   font-family: var(--serif);
+}
+
+.metric-heading strong {
+  min-width: 0;
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+  line-height: 1.25;
 }
 
 .metric span {
