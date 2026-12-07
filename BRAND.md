@@ -39,6 +39,6 @@ Website supporting tokens: dark orange #923A12 (hover and small accent text on l
 
 ## Website implementation and maintenance
 
-Shared styles live in `styles.css`. WEB-16 uses the Google Fonts CSS endpoint for Source Serif 4 and Inter with display=swap and local fallbacks; self-hosting remains a follow-up, not completed in this change. Update the stylesheet version consistently in every HTML entry page after shared CSS changes, including article pages. Keep brand decisions aligned with the reference in Notion; do not introduce a new palette or type pairing without review.
+Shared styles live in `styles.css`. TD-19 replaces the Google Fonts endpoint with original, self-hosted variable WOFF2 files in `fonts/`, using `font-display: swap` and local fallback stacks. Upstream SIL Open Font License notices are included alongside the fonts. The normal faces retain the existing synthetic italic behavior; no separate italic faces are required by the original implementation. Update the stylesheet version consistently in every HTML entry page after shared CSS changes, including article pages. Keep brand decisions aligned with the reference in Notion; do not introduce a new palette or type pairing without review.
 
 Future email signup (WEB-04): bright green check on successful submission, supported by explicit confirmation text. No signup or confirmation functionality is implemented by WEB-16.
