@@ -49,6 +49,17 @@ Before submitting a pull request, validate as applicable:
 
 Report any validation that could not be completed.
 
+### 5.1 Sitemap and Search Engine Discoverability
+
+- Every public, indexable HTML page must have a corresponding canonical URL in `sitemap.xml`.
+- When adding, removing, or renaming a page, update `sitemap.xml` within the same pull request.
+- Maintain accurate `<lastmod>` dates reflecting substantive page changes (including meaningful content, links, imagery, or structured data), not merely deployments or cache-busting changes. Use verified modification dates; omit an unverified date rather than inventing one.
+- Exclude external URLs, redirects, duplicate canonical URLs, and non-indexable pages.
+- Verify that `robots.txt` references the correct production sitemap URL.
+- Before submitting a pull request, compare the sitemap against the repository's public, indexable HTML page inventory and canonical URLs.
+- When new pages are published or existing pages are substantially updated, include production sitemap verification and Google Search Console indexing verification in the manual post-deployment checklist.
+- Notify Jay when sitemap resubmission or an indexing request is appropriate. Do not claim indexing has occurred without verification.
+
 ## 6. Pull Request Requirements
 
 Every pull request must include:
