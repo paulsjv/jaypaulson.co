@@ -282,8 +282,13 @@ function setupUpdatesPreview() {
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      collapse();
+      form.hidden = true;
+      form.reset();
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.hidden = true;
       showUpdatesPreviewSuccess(status);
+      status.setAttribute("tabindex", "-1");
+      status.focus({ preventScroll: true });
     });
     header.hidden = false;
   });

@@ -1849,7 +1849,17 @@ button:focus-visible {
   font-weight: 500;
   color: var(--success-text);
 }
-.updates-header-status:not(:empty) { color: #fff; }
+.updates-header-status:not(:empty) {
+  color: #fff;
+  margin: 0;
+  min-height: 38px;
+  padding: .35rem .45rem;
+}
+.updates-header-status:focus-visible {
+  outline: 2px solid #e87924;
+  outline-offset: 3px;
+  border-radius: 7px;
+}
 .updates-success-icon {
   display: inline-flex;
   align-items: center;
