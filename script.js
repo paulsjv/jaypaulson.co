@@ -243,6 +243,14 @@ function setupInsightFilters(url) {
 
 
 /* WEB-04 preview: no real submission, no storage, no tracking of email values. */
+function showUpdatesPreviewSuccess(status) {
+  const icon = document.createElement("span");
+  icon.className = "updates-success-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = "✓";
+  status.replaceChildren(icon, document.createTextNode("Success (preview)"));
+}
+
 function setupUpdatesPreview() {
   document.querySelectorAll("[data-updates-header]").forEach((header) => {
     const toggle = header.querySelector(".updates-toggle");
@@ -275,7 +283,7 @@ function setupUpdatesPreview() {
       event.preventDefault();
       if (!form.reportValidity()) return;
       collapse();
-      status.textContent = "Preview complete — no email sent.";
+      showUpdatesPreviewSuccess(status);
     });
     header.hidden = false;
   });
@@ -285,7 +293,7 @@ function setupUpdatesPreview() {
       event.preventDefault();
       if (!form.reportValidity()) return;
       form.reset();
-      status.textContent = "Preview complete — no email sent.";
+      showUpdatesPreviewSuccess(status);
     });
     form.hidden = false;
   });

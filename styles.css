@@ -1842,6 +1842,29 @@ button:focus-visible {
 .updates-header-status { color: #fff; max-width: 245px; }
 .updates-status { font-size: .85rem; margin: .45rem 0 0; }
 .updates-status:empty { margin: 0; }
+.updates-status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 500;
+  color: var(--success-text);
+}
+.updates-header-status:not(:empty) { color: #fff; }
+.updates-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--text);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .updates-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
