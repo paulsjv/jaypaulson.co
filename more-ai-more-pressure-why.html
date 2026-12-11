@@ -57,8 +57,8 @@
       }
     </script>
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=web16-4">
-    <script src="./script.js?v=web02-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=web04-draft1">
+    <script src="./script.js?v=web04-draft1" defer></script>
   </head>
   <body data-page="writing">
     <div class="site-shell">
@@ -82,6 +82,17 @@
               <a href="./writing.html" data-nav="writing">Insights</a>
               <a href="./contact.html" data-nav="contact">Contact</a>
             </nav>
+            <div class="updates-header" data-updates-header hidden>
+              <button type="button" class="button updates-toggle" aria-expanded="false" aria-controls="updates-header-form">Get Updates</button>
+              <form id="updates-header-form" class="updates-form updates-header-form" data-updates-preview hidden>
+                <label class="updates-sr-only" for="updates-header-email">Email address</label>
+                <input id="updates-header-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="updates-header-note">
+                <button type="submit" class="button">Subscribe</button>
+                <button type="button" class="updates-close" aria-label="Close signup">×</button>
+                <p id="updates-header-note" class="updates-header-note">Occasional updates. Unsubscribe anytime. Preview only — no email sent.</p>
+              </form>
+              <p class="updates-status updates-header-status" role="status" aria-live="polite"></p>
+            </div>
             <div class="social-row" aria-label="Social links">
               <a class="social-link" href="https://www.linkedin.com/in/paulsjv" target="_blank" rel="noopener noreferrer" aria-label="Jay Paulson on LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 1 5 8.46a2.48 2.48 0 0 1-.02-4.96ZM3 9h4v12H3zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.53c0-1.32-.03-3.02-1.84-3.02-1.85 0-2.13 1.44-2.13 2.92V21h-4z"/></svg>

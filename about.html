@@ -21,8 +21,8 @@
       gtag('config', 'G-854DFBSPWT');
     </script>
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=web16-4">
-    <script src="./script.js?v=web02-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=web04-draft1">
+    <script src="./script.js?v=web04-draft1" defer></script>
   </head>
   <body data-page="about">
     <div class="site-shell">
@@ -46,6 +46,17 @@
               <a href="./writing.html" data-nav="writing">Insights</a>
               <a href="./contact.html" data-nav="contact">Contact</a>
             </nav>
+            <div class="updates-header" data-updates-header hidden>
+              <button type="button" class="button updates-toggle" aria-expanded="false" aria-controls="updates-header-form">Get Updates</button>
+              <form id="updates-header-form" class="updates-form updates-header-form" data-updates-preview hidden>
+                <label class="updates-sr-only" for="updates-header-email">Email address</label>
+                <input id="updates-header-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="updates-header-note">
+                <button type="submit" class="button">Subscribe</button>
+                <button type="button" class="updates-close" aria-label="Close signup">×</button>
+                <p id="updates-header-note" class="updates-header-note">Occasional updates. Unsubscribe anytime. Preview only — no email sent.</p>
+              </form>
+              <p class="updates-status updates-header-status" role="status" aria-live="polite"></p>
+            </div>
             <div class="social-row" aria-label="Social links">
               <a class="social-link" href="https://www.linkedin.com/in/paulsjv" target="_blank" rel="noopener noreferrer" aria-label="Jay Paulson on LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
