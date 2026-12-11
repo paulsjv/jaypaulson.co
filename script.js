@@ -121,14 +121,14 @@ function setupHeader() {
 
   navPanel.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      if (window.innerWidth <= 860) {
+      if (window.innerWidth <= 1180) {
         closeMenu();
       }
     }, { signal });
   });
 
   document.addEventListener("click", (event) => {
-    if (window.innerWidth > 860) {
+    if (window.innerWidth > 1180) {
       return;
     }
 
@@ -144,7 +144,7 @@ function setupHeader() {
   }, { signal });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 860) {
+    if (window.innerWidth > 1180) {
       closeMenu();
     }
   }, { signal });
@@ -241,12 +241,63 @@ function setupInsightFilters(url) {
   });
 }
 
+
+/* WEB-04 preview: no real submission, no storage, no tracking of email values. */
+function setupUpdatesPreview() {
+  document.querySelectorAll("[data-updates-header]").forEach((header) => {
+    const toggle = header.querySelector(".updates-toggle");
+    const form = header.querySelector("form");
+    const input = form.querySelector("input");
+    const close = form.querySelector(".updates-close");
+    const status = header.querySelector("[role='status']");
+    const collapse = () => {
+      form.hidden = true;
+      toggle.hidden = false;
+      toggle.setAttribute("aria-expanded", "false");
+      form.reset();
+      toggle.focus();
+    };
+    toggle.addEventListener("click", () => {
+      status.textContent = "";
+      form.hidden = false;
+      toggle.hidden = true;
+      toggle.setAttribute("aria-expanded", "true");
+      input.focus();
+    });
+    close.addEventListener("click", collapse);
+    form.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        collapse();
+      }
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      collapse();
+      status.textContent = "Preview complete — no email sent.";
+    });
+    header.hidden = false;
+  });
+  document.querySelectorAll(".updates-full-form[data-updates-preview]").forEach((form) => {
+    const status = form.parentElement.querySelector("[role='status']");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.reset();
+      status.textContent = "Preview complete — no email sent.";
+    });
+    form.hidden = false;
+  });
+}
+
 function initPage(url = new URL(window.location.href)) {
   syncActiveNav();
   syncYear();
   setupInsightFilters(url);
   setupHeader();
   setupReveals();
+  setupUpdatesPreview();
   appState.currentPath = normalizePath(url.pathname);
   appState.currentSearch = url.search;
 }
