@@ -242,67 +242,102 @@ function setupInsightFilters(url) {
 }
 
 
-/* WEB-04 preview: no real submission, no storage, no tracking of email values. */
-function showUpdatesPreviewSuccess(status) {
+/* WEB-04: Brevo's generated HTML uses fixed IDs. Each embed has its own
+   document, so the vendor's form and Turnstile do not collide on SPA swaps. */
+let updatesRequested = false;
+
+function showUpdatesSuccess(status) {
   const icon = document.createElement("span");
   icon.className = "updates-success-icon";
   icon.setAttribute("aria-hidden", "true");
   icon.textContent = "✓";
-  status.replaceChildren(icon, document.createTextNode("Success (preview)"));
+  status.replaceChildren(icon, document.createTextNode("Check your email to confirm."));
 }
 
-function setupUpdatesPreview() {
+function mountUpdatesFrame(host, placement) {
+  if (host.querySelector("iframe")) return;
+  const frame = document.createElement("iframe");
+  frame.className = "updates-frame";
+  frame.title = placement === "header" ? "Get updates — signup form" : "Email updates signup form";
+  frame.dataset.updatesPlacement = placement;
+  frame.src = "./signup-form.html?v=web04-4&placement=" + placement;
+  frame.style.height = "310px";
+  if (placement === "page") frame.loading = "lazy";
+  host.append(frame);
+}
+
+function markUpdatesRequested(focusStatus) {
+  updatesRequested = true; // In-memory only; no email address or tracking cookie.
   document.querySelectorAll("[data-updates-header]").forEach((header) => {
-    const toggle = header.querySelector(".updates-toggle");
-    const form = header.querySelector("form");
-    const input = form.querySelector("input");
-    const close = form.querySelector(".updates-close");
+    header.querySelector(".updates-toggle").hidden = true;
+    header.querySelector(".updates-toggle").setAttribute("aria-expanded", "false");
+    header.querySelector(".updates-header-form").hidden = true;
+    header.querySelector("[data-updates-frame-host]").replaceChildren();
     const status = header.querySelector("[role='status']");
-    const collapse = () => {
-      form.hidden = true;
-      toggle.hidden = false;
-      toggle.setAttribute("aria-expanded", "false");
-      form.reset();
-      toggle.focus();
-    };
-    toggle.addEventListener("click", () => {
-      status.textContent = "";
-      form.hidden = false;
-      toggle.hidden = true;
-      toggle.setAttribute("aria-expanded", "true");
-      input.focus();
-    });
-    close.addEventListener("click", collapse);
-    form.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        event.stopPropagation();
-        collapse();
-      }
-    });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      form.hidden = true;
-      form.reset();
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.hidden = true;
-      showUpdatesPreviewSuccess(status);
-      status.setAttribute("tabindex", "-1");
-      status.focus({ preventScroll: true });
-    });
-    header.hidden = false;
+    showUpdatesSuccess(status);
+    status.setAttribute("tabindex", "-1");
+    if (status === focusStatus) status.focus({ preventScroll: true });
   });
-  document.querySelectorAll(".updates-full-form[data-updates-preview]").forEach((form) => {
-    const status = form.parentElement.querySelector("[role='status']");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      form.reset();
-      showUpdatesPreviewSuccess(status);
-    });
-    form.hidden = false;
+  document.querySelectorAll(".updates-full-form").forEach((host) => {
+    host.replaceChildren();
+    const status = host.parentElement.querySelector("[role='status']");
+    showUpdatesSuccess(status);
+    status.setAttribute("tabindex", "-1");
+    if (status === focusStatus) status.focus({ preventScroll: true });
   });
 }
+
+function setupUpdatesSignup() {
+  if (updatesRequested) {
+    markUpdatesRequested();
+    return;
+  }
+  document.querySelectorAll("[data-updates-header]").forEach((header) => {
+    const toggle = header.querySelector(".updates-toggle");
+    const panel = header.querySelector(".updates-header-form");
+    const host = panel.querySelector("[data-updates-frame-host]");
+    const close = panel.querySelector(".updates-close");
+    const collapse = () => {
+      panel.hidden = true;
+      host.replaceChildren();
+      toggle.hidden = false;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    };
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      if (!panel.hidden) { collapse(); return; }
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      mountUpdatesFrame(host, "header");
+      close.focus();
+    });
+    close.addEventListener("click", collapse);
+    panel.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { event.stopPropagation(); collapse(); }
+    });
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) { event.stopPropagation(); collapse(); }
+    });
+  });
+  document.querySelectorAll(".updates-full-form").forEach((host) => mountUpdatesFrame(host, "page"));
+}
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== window.location.origin || !event.data || event.data.source !== "jay-updates-form") return;
+  const frame = Array.from(document.querySelectorAll("iframe.updates-frame"))
+    .find((node) => node.contentWindow === event.source);
+  if (!frame) return;
+  const header = frame.closest("[data-updates-header]");
+  if (event.data.type === "resize" && Number.isFinite(event.data.height)) {
+    frame.style.height = Math.max(60, Math.min(1200, Math.ceil(event.data.height))) + "px";
+  } else if (event.data.type === "success") {
+    const status = header ? header.querySelector("[role='status']") : frame.parentElement.parentElement.querySelector("[role='status']");
+    markUpdatesRequested(status);
+  } else if (event.data.type === "escape" && header) {
+    header.querySelector(".updates-close").click();
+  }
+});
 
 function initPage(url = new URL(window.location.href)) {
   syncActiveNav();
@@ -310,7 +345,7 @@ function initPage(url = new URL(window.location.href)) {
   setupInsightFilters(url);
   setupHeader();
   setupReveals();
-  setupUpdatesPreview();
+  setupUpdatesSignup();
   appState.currentPath = normalizePath(url.pathname);
   appState.currentSearch = url.search;
 }

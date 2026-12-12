@@ -58,8 +58,8 @@
       }
     </script>
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=web04-draft3">
-    <script src="./script.js?v=web04-draft3" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=web04-4">
+    <script src="./script.js?v=web04-4" defer></script>
   </head>
   <body data-page="writing">
     <div class="site-shell">
@@ -83,16 +83,14 @@
               <a href="./writing.html" data-nav="writing">Insights</a>
               <a href="./contact.html" data-nav="contact">Contact</a>
             </nav>
-            <div class="updates-header" data-updates-header hidden>
-              <button type="button" class="button updates-toggle" aria-expanded="false" aria-controls="updates-header-form">Get Updates</button>
-              <form id="updates-header-form" class="updates-form updates-header-form" data-updates-preview hidden>
-                <label class="updates-sr-only" for="updates-header-email">Email address</label>
-                <input id="updates-header-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="updates-header-note">
-                <button type="submit" class="button">Subscribe</button>
-                <button type="button" class="updates-close" aria-label="Close signup">×</button>
-                <p id="updates-header-note" class="updates-header-note">Occasional updates. Unsubscribe anytime. Preview only — no email sent.</p>
-              </form>
+            <div class="updates-header" data-updates-header>
+              <button type="button" class="button updates-toggle" aria-expanded="false" aria-controls="updates-header-form" hidden>Get Updates</button>
+              <div id="updates-header-form" class="updates-header-form" hidden>
+                <div class="updates-popover-heading"><strong>Get Updates</strong><button type="button" class="updates-close" aria-label="Close signup">×</button></div>
+                <div data-updates-frame-host></div>
+              </div>
               <p class="updates-status updates-header-status" role="status" aria-live="polite"></p>
+              <noscript><a class="button" href="https://e5b5a252.sibforms.com/serve/MUIFAGq7VjwowVcWtdSMgiXoIm-o8VugjO5ICg-_4K0Y7DdLpW6_5w2vsTcueKtuoFqnoLA_Reh5JBpi4iXDe-pUYFYZnSqsPBv99m6E38Xofj-HMaTMsCOXZ8wQDhz9kgb6-WmJt6OqqcQRdVpITmI1Nv24Y8ykB7X5QhZhxfHPxJfDhMKGLKE0XVSjkJpOS4ukH_-8qMKK1A5Z-A==" target="_blank" rel="noopener noreferrer">Get Updates</a></noscript>
             </div>
             <div class="social-row" aria-label="Social links">
               <a class="social-link" href="https://www.linkedin.com/in/paulsjv" target="_blank" rel="noopener noreferrer" aria-label="Jay Paulson on LinkedIn">
