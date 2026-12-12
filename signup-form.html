@@ -32,7 +32,7 @@
     #sib-container .input--hidden { display: none !important; }
     .signup-note { margin: .5rem 0 .2rem; color: var(--muted); font-size: .78rem; line-height: 1.4; }
     .signup-note a { text-decoration: underline; }
-    #sib-captcha { max-width: 100%; }
+    #sib-captcha { width: 100%; max-width: 100%; overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -99,6 +99,12 @@
       document.getElementById('sib-captcha').dispatchEvent(event);
       window.grecaptcha = window.turnstile;
     }
+    // Turnstile's flexible widget has a 300px minimum. Choose its official
+    // compact mode for narrow embedded forms before the API initializes.
+    const captcha = document.getElementById("sib-captcha");
+    if (captcha.getBoundingClientRect().width < 310) {
+      captcha.setAttribute("data-size", "compact");
+    }
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
     window.LOCALE = 'en';
     window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Please enter a valid email address.";
@@ -110,7 +116,7 @@
     window.translation = { common: { selectedList: '{quantity} list selected', selectedLists: '{quantity} lists selected', selectedOption: '{quantity} selected', selectedOptions: '{quantity} selected' } };
     var AUTOHIDE = Boolean(1);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <script defer src="https://sibforms.com/forms/end-form/build/main.js" onerror="document.getElementById('sib-form').setAttribute('data-sdk-unavailable', 'true')"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     // Only relay the actual displayed Brevo success state, never a click or
@@ -132,7 +138,22 @@
         }
         reportHeight();
       };
-      form.addEventListener("submit", () => { submitted = true; }, true);
+      form.addEventListener("submit", (event) => {
+        if (form.hasAttribute("data-sdk-unavailable")) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          document.getElementById("signup-fallback").textContent = "";
+          const fallback = document.createElement("a");
+          fallback.href = form.action;
+          fallback.target = "_blank";
+          fallback.rel = "noopener noreferrer";
+          fallback.textContent = "Open the hosted signup form";
+          document.getElementById("signup-fallback").append("Signup temporarily unavailable. ", fallback, ".");
+          reportHeight();
+          return;
+        }
+        submitted = true;
+      }, true);
       new MutationObserver(inspect).observe(success, { attributes: true, childList: true, subtree: true });
       new ResizeObserver(inspect).observe(content);
       window.addEventListener("load", inspect);
