@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <meta name="referrer" content="no-referrer">
+    <title>Subscription confirmed | Jay Paulson</title>
+    <link rel="stylesheet" href="./styles.css?v=web04-5">
+    <style>
+      .subscription-result { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+      .result-brand { background: var(--text); border-bottom: 4px solid var(--accent); }
+      .result-brand .container { padding: 1rem 0; }
+      .result-main { flex: 1; display: grid; align-items: center; padding: clamp(2rem, 6vw, 5rem) 0; }
+      .result-card { width: min(640px, calc(100% - 2rem)); margin: 0 auto; background: #fff; border: 1px solid var(--surface-border); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: clamp(1.5rem, 5vw, 3.25rem); }
+      .result-status { display: flex; align-items: center; gap: .6rem; color: var(--success-text); font-size: .84rem; font-weight: 600; margin: 0 0 1rem; }
+      .result-status svg { flex: 0 0 24px; }
+      .result-card h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 5vw, 2.875rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 1.25rem; }
+      .result-card p { margin: 0 0 1rem; }
+      .result-card .result-note { color: var(--muted); font-size: .9rem; }
+      .result-card .result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+      .result-footer { border-top: 1px solid var(--surface-border); padding: 1.25rem 0; color: var(--muted); font-size: .85rem; }
+      .result-footer p { margin: 0; }
+      @media (max-width: 420px) { .result-actions > a { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <!-- Display-only destination for a completed Brevo action.
+         Visiting this URL does not subscribe or unsubscribe anyone. -->
+    <div class="subscription-result">
+      <header class="result-brand">
+        <div class="container">
+          <a class="brand" href="./" aria-label="Jay Paulson home">
+            <span class="brand-mark">Executive Engineering</span>
+            <span class="brand-name">Jay Paulson</span>
+          </a>
+        </div>
+      </header>
+      <main class="result-main">
+        <article class="result-card" aria-labelledby="result-heading">
+          <p class="result-status">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="m6.5 12 3.7 3.7 7.3-7.3" fill="none" stroke="#142B45" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Subscription confirmed
+          </p>
+          <h1 id="result-heading">Thanks for subscribing.</h1>
+          <p>I appreciate your interest in my work. You’re now on the list for occasional updates on new articles, speaking engagements, and my upcoming book, <em>Leverage</em>.</p>
+          <p class="result-note">You can unsubscribe at any time using the link in my emails.</p>
+          <div class="result-actions">
+            <a class="button" href="./writing.html">Explore Insights</a>
+          <a class="button-secondary" href="./">Return Home</a>
+          </div>
+        </article>
+      </main>
+      <footer class="result-footer">
+        <div class="container"><p>Jay Paulson. Engineering leadership with executive confidence. <a href="./privacy.html">Privacy</a></p></div>
+      </footer>
+    </div>
+  </body>
+</html>
