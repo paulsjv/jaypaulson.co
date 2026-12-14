@@ -260,7 +260,7 @@ function mountUpdatesFrame(host, placement) {
   frame.className = "updates-frame";
   frame.title = placement === "header" ? "Get updates — signup form" : "Email updates signup form";
   frame.dataset.updatesPlacement = placement;
-  frame.src = "./signup-form.html?v=web04-5&placement=" + placement;
+  frame.src = "./signup-form.html?v=web04-6&placement=" + placement;
   frame.style.height = "310px";
   if (placement === "page") frame.loading = "lazy";
   host.append(frame);
